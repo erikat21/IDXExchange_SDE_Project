@@ -252,5 +252,8 @@ app.get('/api/properties/:id', async (req, res) => {
     }
 });
 
-app.listen(PORT, () => {
-});
+if (require.main === module) {
+    app.listen(PORT, () => {});
+}
+
+module.exports = app;
