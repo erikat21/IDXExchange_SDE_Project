@@ -19,3 +19,18 @@ IDXExchange_SDE_Project/
         ├── hooks/
         ├── pages/
         └── utils/
+
+### `frontend/src/` Responsibilities
+* **`api/`**: Backend request helpers and query parameter handling.
+* **`components/`**: Reusable UI components (`PropertyCard.jsx` with `PropTypes`, `PropertyFilters.jsx`, `Pagination.jsx`, `PropertyImageGallery.jsx`, `PropertyMap.jsx`).
+* **`pages/`**: Route-level views (`ListingsPage.jsx`, `PropertyDetailPage.jsx`).
+* **`hooks/`**: Custom React hooks for shared UI and favorites state.
+* **`utils/`**: Formatting and display helpers (`propertyFormatters.js`).
+
+## Linting and Testing
+
+Run from `frontend/`:
+
+```bash
+npm run lint
+npm test -- --watchAll=false
