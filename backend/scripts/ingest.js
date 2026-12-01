@@ -5,8 +5,6 @@ const db = require('../db');
 async function runETL() {
   try {
     const filePath = path.join(__dirname, '../data/properties.json');
-    console.log(`Reading raw data from: ${filePath}`);
-
     // 1. EXTRACT: Read raw JSON file
     const rawData = fs.readFileSync(filePath, 'utf8');
     const properties = JSON.parse(rawData);
