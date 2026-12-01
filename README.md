@@ -34,3 +34,9 @@ Run from `frontend/`:
 ```bash
 npm run lint
 npm test -- --watchAll=false
+
+## Git Workflow
+
+* Branch feature, test, documentation, and cleanup work off `develop`.
+* Use conventional commit messages (`feat`, `fix`, `refactor`, `test`, `docs`, `chore`).
+* Merge completed branches into `develop` and follow `.github/pull_request_template.md`.
