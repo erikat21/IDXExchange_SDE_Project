@@ -10,13 +10,20 @@ export default function PropertyFilters({ initialFilters = {}, onSearch, onClear
 
     // Synchronize local form inputs with URL parameters when navigating back
     useEffect(() => {
-        setCity(initialFilters.city || '');
-        setZip(initialFilters.zip || '');
-        setMinPrice(initialFilters.minPrice || '');
-        setMaxPrice(initialFilters.maxPrice || '');
-        setBeds(initialFilters.beds || '');
-        setBaths(initialFilters.baths || '');
-    }, [initialFilters]);
+    setCity(initialFilters.city || '');
+    setZip(initialFilters.zip || '');
+    setMinPrice(initialFilters.minPrice || '');
+    setMaxPrice(initialFilters.maxPrice || '');
+    setBeds(initialFilters.beds || '');
+    setBaths(initialFilters.baths || '');
+}, [
+    initialFilters.city,
+    initialFilters.zip,
+    initialFilters.minPrice,
+    initialFilters.maxPrice,
+    initialFilters.beds,
+    initialFilters.baths,
+]);
 
     const handleSubmit = (e) => {
         e.preventDefault();
@@ -94,7 +101,7 @@ export default function PropertyFilters({ initialFilters = {}, onSearch, onClear
             </select>
 
             <button type="submit" style={searchBtnStyle}>Search</button>
-            <button type="button" onClick={handleReset} style={clearBtnStyle}>Clear</button>
+            <button type="button" onClick={handleReset} style={clearBtnStyle}>Clear Filters</button>
         </form>
     );
 }
