@@ -1,5 +1,3 @@
-console.log('--- Ingestion Script Started ---');
-
 const fs = require('fs');
 const path = require('path');
 const db = require('../db');
@@ -12,8 +10,6 @@ async function runETL() {
     // 1. EXTRACT: Read raw JSON file
     const rawData = fs.readFileSync(filePath, 'utf8');
     const properties = JSON.parse(rawData);
-
-    console.log(`Extract completed. Found ${properties.length} property records.`);
 
     // 2. TRANSFORM & LOAD: Prepare SQL bulk insert query with ON DUPLICATE KEY UPDATE
     const query = `
@@ -43,9 +39,6 @@ async function runETL() {
 
     // 3. LOAD: Execute query using mysql2 connection pool
     const [result] = await db.query(query, [values]);
-
-    console.log(`ETL Pipeline execution successful!`);
-    console.log(`Affected rows: ${result.affectedRows}`);
 
     process.exit(0);
   } catch (error) {
