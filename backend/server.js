@@ -17,7 +17,6 @@ app.use((req, res, next) => {
     res.on('finish', () => {
         const duration = Date.now() - start;
         // FIXED: Added spacing and hyphen before Status:
-        console.log(`[${timestamp}] ${req.method} ${req.originalUrl} - Status: ${res.statusCode} (${duration}ms)`);
     });
 
     next();
@@ -254,5 +253,4 @@ app.get('/api/properties/:id', async (req, res) => {
 });
 
 app.listen(PORT, () => {
-  console.log(`Server running on http://localhost:${PORT}`);
 });
