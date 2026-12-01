@@ -2,8 +2,6 @@
 
 A full-stack real estate search and listing detail application built with React, Node.js/Express, and MySQL. The platform queries RETS real estate property and open house data (`rets_property` and `rets_openhouse`) to provide multi-criteria property filtering, server-side sorting and pagination, saved favorites, and detailed property views with scheduled open house timelines.
 
-![Property Listings Page](./docs/screenshot-listings.png)
-
 ---
 
 ## Tech Stack
